@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Windows XP Desktop</title>
+<style>
+  * {
+    box-sizing: border-box;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: Tahoma, Verdana, "Segoe UI", Arial, sans-serif;
+    font-size: 13px;
+    background: #1b65b8;
+  }
+
+  /* Bliss-inspired wallpaper (100% inline SVG, no external requests) */
+  #desktop {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding-bottom: 36px;
+    overflow: hidden;
+    background-color: #3a8ee6;
+    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%231d66c1'/%3E%3Cstop offset='45%25' stop-color='%235aa6eb'/%3E%3Cstop offset='72%25' stop-color='%23b5daf8'/%3E%3C/linearGradient%3E%3ClinearGradient id='hillBack' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%236cb633'/%3E%3Cstop offset='100%25' stop-color='%232e6e15'/%3E%3C/linearGradient%3E%3ClinearGradient id='hillFront' x1='0.1' y1='0' x2='0.9' y2='1'%3E%3Cstop offset='0%25' stop-color='%2390cf3e'/%3E%3Cstop offset='50%25' stop-color='%2356a81c'/%3E%3Cstop offset='100%25' stop-color='%232d7110'/%3E%3C/linearGradient%3E%3ClinearGradient id='hillRight' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237dc42f'/%3E%3Cstop offset='100%25' stop-color='%23337813'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1280' height='720' fill='url(%23sky)'/%3E%3Cg opacity='0.88' fill='%23ffffff'%3E%3Cellipse cx='240' cy='140' rx='110' ry='28'/%3E%3Cellipse cx='190' cy='135' rx='55' ry='30'/%3E%3Cellipse cx='275' cy='128' rx='65' ry='28'/%3E%3Cellipse cx='620' cy='105' rx='150' ry='24' opacity='0.7'/%3E%3Cellipse cx='565' cy='96' rx='60' ry='24' opacity='0.8'/%3E%3Cellipse cx='980' cy='165' rx='130' ry='26' opacity='0.82'/%3E%3Cellipse cx='940' cy='155' rx='60' ry='26' opacity='0.9'/%3E%3Cellipse cx='1030' cy='158' rx='55' ry='22' opacity='0.85'/%3E%3Cellipse cx='430' cy='210' rx='85' ry='14' opacity='0.55'/%3E%3Cellipse cx='800' cy='240' rx='95' ry='15' opacity='0.5'/%3E%3C/g%3E%3Cpath d='M0,455 Q260,360 560,425 T1280,395 L1280,720 L0,720 Z' fill='url(%23hillBack)'/%3E%3Cpath d='M0,490 Q240,420 520,495 T1080,455 Q1200,445 1280,470 L1280,720 L0,720 Z' fill='url(%23hillRight)'/%3E%3Cpath d='M-20,540 Q320,425 760,525 T1300,500 L1300,720 L-20,720 Z' fill='url(%23hillFront)'/%3E%3C/svg%3E");
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+  }
+
+  /* Desktop icons grid (column flow like XP) */
+  #icon-layer {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    bottom: 48px;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 8px 12px;
+    z-index: 2;
+  }
+
+  .desktop-icon {
+    width: 92px;
+    padding: 8px 4px 6px 4px;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    text-decoration: none;
+    color: #fff;
+    display: block;
+  }
+
+  .desktop-icon:hover,
+  .desktop-icon:focus {
+    background: rgba(49, 106, 197, 0.45);
+    border: 1px dotted #d7e8ff;
+    outline: none;
+  }
+
+  .desktop-icon .icon-art {
+    width: 44px;
+    height: 44px;
+    margin: 0 auto 5px auto;
+    display: block;
+  }
+
+  .desktop-icon .icon-label {
+    font-size: 12px;
+    line-height: 1.25;
+    color: #ffffff;
+    text-shadow: 1px 1px 2px #000000, 0 0 4px rgba(0, 0, 0, 0.75);
+    word-wrap: break-word;
+  }
+
+  /* Subtle top-right quick search box (classic XP web bar style) */
+  #quick-search {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    z-index: 3;
+    background: rgba(236, 233, 216, 0.94);
+    border: 2px solid #0054e3;
+    border-radius: 6px;
+    padding: 5px 7px;
+    box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.35);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  #quick-search input {
+    width: 190px;
+    padding: 4px 7px;
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 12px;
+    border: 1px solid #7f9db9;
+    background: #fff;
+    color: #000;
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  #quick-search button {
+    padding: 4px 10px;
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 12px;
+    background: linear-gradient(to bottom, #ffffff 0%, #e3e2da 100%);
+    border: 1px solid #003c74;
+    border-radius: 3px;
+    cursor: pointer;
+    color: #000;
+  }
+
+  #quick-search button:hover {
+    border-color: #e68b2c;
+    box-shadow: inset 0 0 2px #f8d27d;
+  }
+
+  /* XP Windows */
+  .xp-window {
+    position: absolute;
+    min-width: 260px;
+    min-height: 180px;
+    background: #ece9d8;
+    border: 3px solid #0054e3;
+    border-top-width: 0;
+    border-radius: 7px 7px 3px 3px;
+    box-shadow: 3px 5px 14px rgba(0, 0, 0, 0.45);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .xp-window.inactive {
+    border-color: #7a96df;
+  }
+
+  .xp-window.hidden {
+    display: none;
+  }
+
+  .xp-titlebar {
+    height: 30px;
+    background: linear-gradient(to bottom, #3c8eff 0%, #0058ee 12%, #0054e3 82%, #003bb5 100%);
+    color: #fff;
+    padding: 0 5px 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: move;
+    border-radius: 5px 5px 0 0;
+    flex-shrink: 0;
+  }
+
+  .xp-window.inactive .xp-titlebar {
+    background: linear-gradient(to bottom, #a4b9e6 0%, #7a96df 20%, #7692dc 85%, #6a87d2 100%);
+    color: #e8eefc;
+  }
+
+  .xp-title-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: bold;
+    font-size: 13px;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.45);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .xp-title-left svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  .xp-controls {
+    display: flex;
+    gap: 3px;
+    flex-shrink: 0;
+  }
+
+  .xp-btn {
+    width: 22px;
+    height: 22px;
+    border: 1px solid #ffffff;
+    border-radius: 3px;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 13px;
+    line-height: 18px;
+    text-align: center;
+    cursor: pointer;
+    padding: 0;
+    background: linear-gradient(to bottom, #4c95ff 0%, #1d63e0 48%, #0d4fc9 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+
+  .xp-btn:hover {
+    filter: brightness(1.12);
+  }
+
+  .xp-btn.close {
+    background: linear-gradient(to bottom, #e88473 0%, #d44027 50%, #b52a13 100%);
+  }
+
+  .xp-menubar {
+    background: #ece9d8;
+    border-bottom: 1px solid #d4d0c8;
+    padding: 3px 6px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .xp-menu-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 12px;
+    padding: 2px 7px;
+    cursor: pointer;
+    color: #000;
+  }
+
+  .xp-menu-btn:hover {
+    background: #316ac5;
+    color: #fff;
+  }
+
+  .xp-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #ece9d8;
+    overflow: auto;
+  }
+
+  .xp-statusbar {
+    background: #ece9d8;
+    border-top: 1px solid #aca899;
+    padding: 3px 8px;
+    font-size: 11px;
+    color: #333;
+    display: flex;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  /* Notepad */
+  #notepad-area {
+    width: 100%;
+    height: 100%;
+    border: none;
+    resize: none;
+    outline: none;
+    padding: 8px;
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.4;
+    background: #fff;
+    color: #000;
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  /* Clock Window */
+  .clock-wrap {
+    padding: 14px;
+    text-align: center;
+    background: #f5f4ea;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .clock-digital {
+    font-size: 28px;
+    font-weight: bold;
+    color: #003c74;
+    letter-spacing: 1px;
+    background: #fff;
+    border: 2px inset #d4d0c8;
+    padding: 6px 16px;
+  }
+
+  .clock-date {
+    font-size: 13px;
+    color: #333;
+  }
+
+  /* Calendar Window */
+  .cal-wrap {
+    padding: 10px;
+    background: #f5f4ea;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .cal-month-label {
+    font-weight: bold;
+    font-size: 14px;
+    color: #003c74;
+  }
+
+  .cal-nav-btn {
+    padding: 3px 9px;
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 12px;
+    background: linear-gradient(to bottom, #ffffff 0%, #e3e2da 100%);
+    border: 1px solid #003c74;
+    border-radius: 3px;
+    cursor: pointer;
+    color: #000;
+  }
+
+  .cal-grid {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid #7f9db9;
+    font-size: 13px;
+  }
+
+  .cal-grid th {
+    background: #dbe8f9;
+    color: #003c74;
+    padding: 5px 2px;
+    border: 1px solid #c5d6ea;
+    font-weight: bold;
+    font-size: 11px;
+  }
+
+  .cal-grid td {
+    text-align: center;
+    padding: 6px 2px;
+    border: 1px solid #ece9d8;
+    color: #000;
+  }
+
+  .cal-grid td.weekend {
+    color: #a62626;
+  }
+
+  .cal-grid td.other-month {
+    color: #aaa;
+  }
+
+  .cal-grid td.today {
+    background: #316ac5;
+    color: #fff;
+    font-weight: bold;
+  }
+
+  /* Folder / Politics News Window */
+  .folder-content {
+    background: #ffffff;
+    flex: 1;
+    padding: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 10px;
+  }
+
+  .folder-link {
+    width: 118px;
+    padding: 10px 6px;
+    text-align: center;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    text-decoration: none;
+    color: #000;
+    cursor: pointer;
+    display: block;
+  }
+
+  .folder-link:hover {
+    background: #e5f1fb;
+    border: 1px solid #99d1ff;
+  }
+
+  .folder-link svg {
+    width: 36px;
+    height: 36px;
+    margin: 0 auto 6px auto;
+    display: block;
+  }
+
+  .folder-link .fl-title {
+    font-size: 12px;
+    font-weight: bold;
+    color: #003399;
+  }
+
+  .folder-link .fl-sub {
+    font-size: 10px;
+    color: #555;
+    margin-top: 2px;
+  }
+
+  /* Taskbar */
+  #taskbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 36px;
+    background: linear-gradient(to bottom, #3168d5 0%, #4993e6 8%, #2157d7 18%, #245edc 90%, #1941a5 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 9000;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+
+  #start-btn {
+    height: 36px;
+    padding: 0 18px 0 12px;
+    border: none;
+    border-radius: 0 12px 12px 0;
+    background: linear-gradient(to bottom, #5ec954 0%, #3ca636 15%, #2f9629 85%, #1e6e1a 100%);
+    color: #fff;
+    font-family: "Franklin Gothic Medium", Tahoma, Arial, sans-serif;
+    font-style: italic;
+    font-weight: bold;
+    font-size: 18px;
+    letter-spacing: 0.3px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 2px 0 4px rgba(0, 0, 0, 0.35);
+    flex-shrink: 0;
+  }
+
+  #start-btn:hover {
+    filter: brightness(1.08);
+  }
+
+  #taskbar-tasks {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 8px;
+    overflow: hidden;
+    height: 100%;
+  }
+
+  .task-btn {
+    height: 28px;
+    min-width: 110px;
+    max-width: 170px;
+    padding: 0 10px;
+    border: 1px solid #163d94;
+    border-radius: 3px;
+    background: linear-gradient(to bottom, #4b86eb 0%, #3874dc 100%);
+    color: #fff;
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 12px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+
+  .task-btn.active {
+    background: linear-gradient(to bottom, #1b4ca8 0%, #245cc2 100%);
+    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.45);
+    font-weight: bold;
+  }
+
+  #systray {
+    height: 36px;
+    padding: 0 14px;
+    background: linear-gradient(to bottom, #16a4ee 0%, #0d8de0 18%, #0c84d6 85%, #076bb3 100%);
+    border-left: 1px solid #095291;
+    box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font-size: 12px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  #tray-time {
+    font-size: 13px;
+    font-weight: normal;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Start Menu */
+  #start-menu {
+    position: fixed;
+    left: 0;
+    bottom: 36px;
+    width: 340px;
+    background: #fff;
+    border: 2px solid #0054e3;
+    border-bottom: none;
+    border-radius: 7px 7px 0 0;
+    box-shadow: 4px -2px 14px rgba(0, 0, 0, 0.45);
+    z-index: 9500;
+    display: none;
+    overflow: hidden;
+  }
+
+  #start-menu.open {
+    display: block;
+  }
+
+  .sm-header {
+    height: 54px;
+    background: linear-gradient(to bottom, #3b88f5 0%, #165fd8 100%);
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  }
+
+  .sm-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 5px;
+    border: 2px solid #dce8ff;
+    background: linear-gradient(135deg, #f9d423, #ff4e50);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff;
+  }
+
+  .sm-body {
+    display: flex;
+    border-top: 2px solid #e58325;
+  }
+
+  .sm-left {
+    width: 55%;
+    background: #ffffff;
+    padding: 6px 0;
+    border-right: 1px solid #95bdee;
+  }
+
+  .sm-right {
+    width: 45%;
+    background: #d3e5fa;
+    padding: 6px 0;
+  }
+
+  .sm-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    text-decoration: none;
+    color: #000;
+    font-size: 12px;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    font-family: Tahoma, Arial, sans-serif;
+  }
+
+  .sm-item:hover {
+    background: #316ac5;
+    color: #fff;
+  }
+
+  .sm-item svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  .sm-sep {
+    height: 1px;
+    background: #d4d0c8;
+    margin: 4px 10px;
+  }
+
+  .sm-right .sm-sep {
+    background: #95bdee;
+  }
+
+  .sm-footer {
+    background: linear-gradient(to bottom, #428cf0 0%, #1c5fd3 100%);
+    padding: 7px 12px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  .sm-foot-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 3px;
+    color: #fff;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-family: Tahoma, Arial, sans-serif;
+    cursor: pointer;
+  }
+
+  .sm-foot-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+</style>
+</head>
+<body>
+
+<div id="desktop">
+  <!-- Quick Google Search bar -->
+  <form id="quick-search" action="https://www.google.com/search" method="get">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+      <circle cx="11" cy="11" r="7" stroke="#1d66c1" stroke-width="2.5"/>
+      <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="#1d66c1" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    <input type="text" name="q" placeholder="Search Google..." autocomplete="off">
+    <button type="submit">Go</button>
+  </form>
+
+  <!-- Desktop Icons -->
+  <div id="icon-layer">
+    <a class="desktop-icon" href="https://www.google.com" target="_self">
+      <svg class="icon-art" viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r="21" fill="#ffffff" stroke="#1d66c1" stroke-width="2"/>
+        <path d="M35 24c0-1-.1-1.8-.3-2.6H24v5h6.2c-.3 1.5-1.2 2.8-2.6 3.7v3.1h4.2c2.5-2.3 3.2-5.6 3.2-9.2z" fill="#4285F4"/>
+        <path d="M24 35.5c3.1 0 5.7-1 7.6-2.8l-4.2-3.1c-1 .7-2.2 1.1-3.4 1.1-2.7 0-5-1.8-5.8-4.3h-4.3v3.2c1.9 3.7 5.7 5.9 10.1 5.9z" fill="#34A853"/>
+        <path d="M18.2 26.4c-.2-.7-.3-1.5-.3-2.4s.1-1.7.3-2.4v-3.2h-4.3c-.9 1.7-1.4 3.6-1.4 5.6s.5 3.9 1.4 5.6l4.3-3.2z" fill="#FBBC05"/>
+        <path d="M24 17.3c1.7 0 3.2.6 4.4 1.7l3.3-3.3C29.7 13.7 27.1 12.5 24 12.5c-4.4 0-8.2 2.2-10.1 5.9l4.3 3.2c.8-2.5 3.1-4.3 5.8-4.3z" fill="#EA4335"/>
+      </svg>
+      <div class="icon-label">Google</div>
+    </a>
+
+    <a class="desktop-icon" href="https://www.youtube.com" target="_self">
+      <svg class="icon-art" viewBox="0 0 48 48">
+        <rect x="4" y="10" width="40" height="28" rx="7" fill="#e62117" stroke="#99140d" stroke-width="1.5"/>
+        <polygon points="20,17 32,24 20,31" fill="#ffffff"/>
+      </svg>
+      <div class="icon-label">YouTube</div>
+    </a>
+
+    <a class="desktop-icon" href="https://www.betano.cz" target="_self">
+      <svg class="icon-art" viewBox="0 0 48 48">
+        <rect x="5" y="5" width="38" height="38" rx="9" fill="#ff5a00" stroke="#b53b00" stroke-width="2"/>
+        <text x="24" y="32" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="bold" font-size="26">B</text>
+      </svg>
+      <div class="icon-label">Betano</div>
+    </a>
+
+    <div class="desktop-icon" onclick="openWindow('win-news')">
+      <svg class="icon-art" viewBox="0 0 48 48">
+        <path d="M4 13 L18 13 L22 17 L44 17 L44 39 L4 39 Z" fill="#f7cf61" stroke="#b68716" stroke-width="2"/>
+        <path d="M4 20 L44 20 L41 39 L7 39 Z" fill="#ffe17d" stroke="#b68716" stroke-width="1.5"/>
+        <rect x="14" y="24" width="20" height="10" rx="1" fill="#ffffff" stroke="#888"/>
+        <line x1="17" y1="27" x2="31" y2="27" stroke="#333" stroke-width="1.5"/>
+        <line x1="17" y1="30" x2="27" y2="30" stroke="#666" stroke-width="1.5"/>
+      </svg>
+      <div class="icon-label">Politics News</div>
+    </div>
+
+    <a class="desktop-icon" href="https://antigravity.google/" target="_self">
+      <svg class="icon-art" viewBox="0 0 48 48">
+        <rect x="5" y="5" width="38" height="38" rx="9" fill="#172038" stroke="#6da6ff" stroke-width="2"/>
+        <path d="M24 11 L35 35 L29.5 35 L24 22.5 L18.5 35 L13 35 Z" fill="#5da9ff"/>
+        <circle cx="24" cy="31" r="3" fill="#ffffff"/>
+      </svg>
+      <div class="icon-label">Google Antigravity</div>
+    </a>
+
+    <div class="desktop-icon" onclick="openWindow('win-notepad')">
+      <svg class="icon-art" viewBox="0 0 48 48">
+        <rect x="9" y="5" width="30" height="38" rx="2" fill="#e8f3ff" stroke="#2c5aa0" stroke-width="2"/>
+        <rect x="9" y="5" width="30" height="8" fill="#4f94e8"/>
+        <line x1="14" y1="19" x2="34" y2="19" stroke="#5b7aa8" stroke-width="2"/>
+        <line x1="14" y1="25" x2="34" y2="25" stroke="#5b7aa8" stroke-width="2"/>
+        <line x1="14" y1="31" x2="28" y2="31" stroke="#5b7aa8" stroke-width="2"/>
+        <line x1="14" y1="37" x2="31" y2="37" stroke="#5b7aa8" stroke-width="2"/>
+      </svg>
+      <div class="icon-label">Notepad</div>
+    </div>
+
+    <div class="desktop-icon" onclick="openWindow('win-clock')">
+      <svg class="icon-art" viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r="19" fill="#ffffff" stroke="#1d66c1" stroke-width="3"/>
+        <circle cx="24" cy="24" r="15" fill="none" stroke="#c5daf5" stroke-width="1"/>
+        <line x1="24" y1="24" x2="24" y2="13" stroke="#003c74" stroke-width="3" stroke-linecap="round"/>
+        <line x1="24" y1="24" x2="32" y2="24" stroke="#d44027" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="24" cy="24" r="2.2" fill="#003c74"/>
+      </svg>
+      <div class="icon-label">Clock</div>
+    </div>
+
+    <div class="desktop-icon" onclick="openWindow('win-calendar')">
+      <svg class="icon-art" viewBox="0 0 48 48">
+        <rect x="6" y="9" width="36" height="33" rx="3" fill="#ffffff" stroke="#1d66c1" stroke-width="2"/>
+        <rect x="6" y="9" width="36" height="10" rx="2" fill="#d44027"/>
+        <rect x="13" y="5" width="4" height="7" rx="1" fill="#555"/>
+        <rect x="31" y="5" width="4" height="7" rx="1" fill="#555"/>
+        <text id="cal-icon-day" x="24" y="36" text-anchor="middle" fill="#003c74" font-family="Arial, sans-serif" font-weight="bold" font-size="18">28</text>
+      </svg>
+      <div class="icon-label">Calendar</div>
+    </div>
+  </div>
+
+  <!-- Notepad Window -->
+  <div id="win-notepad" class="xp-window hidden" style="left: 250px; top: 75px; width: 460px; height: 320px;" onmousedown="focusWindow('win-notepad')">
+    <div class="xp-titlebar" onmousedown="startDrag(event, 'win-notepad')">
+      <div class="xp-title-left">
+        <svg viewBox="0 0 24 24"><rect x="3" y="2" width="18" height="20" rx="1" fill="#e8f3ff" stroke="#1b4ca8" stroke-width="1.5"/><rect x="3" y="2" width="18" height="5" fill="#4f94e8"/></svg>
+        <span>Untitled - Notepad</span>
+      </div>
+      <div class="xp-controls">
+        <button class="xp-btn" title="Minimize" onclick="minimizeWindow('win-notepad')">_</button>
+        <button class="xp-btn" title="Maximize" onclick="toggleMaximize('win-notepad')">&#9633;</button>
+        <button class="xp-btn close" title="Close" onclick="closeWindow('win-notepad')">&times;</button>
+      </div>
+    </div>
+    <div class="xp-menubar">
+      <button class="xp-menu-btn" onclick="notepadNew()">New</button>
+      <button class="xp-menu-btn" onclick="notepadSaveFile()">Save .txt</button>
+      <button class="xp-menu-btn" onclick="notepadFont(-1)">A-</button>
+      <button class="xp-menu-btn" onclick="notepadFont(1)">A+</button>
+    </div>
+    <div class="xp-body">
+      <textarea id="notepad-area" placeholder="Type notes here... (auto-saved in your PS4 browser)"></textarea>
+    </div>
+    <div class="xp-statusbar">
+      <span id="np-status">Saved locally</span>
+      <span id="np-count">0 chars</span>
+    </div>
+  </div>
+
+  <!-- Clock Window -->
+  <div id="win-clock" class="xp-window hidden" style="left: 340px; top: 95px; width: 300px; height: 310px;" onmousedown="focusWindow('win-clock')">
+    <div class="xp-titlebar" onmousedown="startDrag(event, 'win-clock')">
+      <div class="xp-title-left">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#1b4ca8" stroke-width="2"/><line x1="12" y1="12" x2="12" y2="6" stroke="#000" stroke-width="2"/><line x1="12" y1="12" x2="17" y2="12" stroke="#d44027" stroke-width="1.5"/></svg>
+        <span>Date and Time - Clock</span>
+      </div>
+      <div class="xp-controls">
+        <button class="xp-btn" title="Minimize" onclick="minimizeWindow('win-clock')">_</button>
+        <button class="xp-btn close" title="Close" onclick="closeWindow('win-clock')">&times;</button>
+      </div>
+    </div>
+    <div class="xp-body">
+      <div class="clock-wrap">
+        <svg id="analog-clock" width="148" height="148" viewBox="0 0 160 160">
+          <circle cx="80" cy="80" r="74" fill="#ffffff" stroke="#0054e3" stroke-width="5"/>
+          <circle cx="80" cy="80" r="66" fill="none" stroke="#c7dcf7" stroke-width="2"/>
+          <g id="clock-ticks"></g>
+          <line id="hand-hour" x1="80" y1="80" x2="80" y2="44" stroke="#003c74" stroke-width="5" stroke-linecap="round"/>
+          <line id="hand-min" x1="80" y1="80" x2="80" y2="30" stroke="#003c74" stroke-width="3.5" stroke-linecap="round"/>
+          <line id="hand-sec" x1="80" y1="80" x2="80" y2="24" stroke="#d44027" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="80" cy="80" r="4.5" fill="#003c74"/>
+        </svg>
+        <div id="clock-digital" class="clock-digital">00:00:00</div>
+        <div id="clock-date" class="clock-date">Loading date...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Calendar Window -->
+  <div id="win-calendar" class="xp-window hidden" style="left: 390px; top: 120px; width: 340px; height: 320px;" onmousedown="focusWindow('win-calendar')">
+    <div class="xp-titlebar" onmousedown="startDrag(event, 'win-calendar')">
+      <div class="xp-title-left">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2" fill="#fff" stroke="#1b4ca8" stroke-width="1.5"/><rect x="3" y="4" width="18" height="5" fill="#d44027"/></svg>
+        <span>Calendar</span>
+      </div>
+      <div class="xp-controls">
+        <button class="xp-btn" title="Minimize" onclick="minimizeWindow('win-calendar')">_</button>
+        <button class="xp-btn close" title="Close" onclick="closeWindow('win-calendar')">&times;</button>
+      </div>
+    </div>
+    <div class="xp-body">
+      <div class="cal-wrap">
+        <div class="cal-header">
+          <button class="cal-nav-btn" onclick="changeMonth(-1)">&lt; Prev</button>
+          <div id="cal-month-label" class="cal-month-label">Month Year</div>
+          <button class="cal-nav-btn" onclick="changeMonth(1)">Next &gt;</button>
+        </div>
+        <table class="cal-grid">
+          <thead>
+            <tr>
+              <th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th>
+            </tr>
+          </thead>
+          <tbody id="cal-body"></tbody>
+        </table>
+        <div style="text-align:center;">
+          <button class="cal-nav-btn" onclick="goToday()">Go to Today</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Politics News Folder Window -->
+  <div id="win-news" class="xp-window hidden" style="left: 220px; top: 100px; width: 420px; height: 290px;" onmousedown="focusWindow('win-news')">
+    <div class="xp-titlebar" onmousedown="startDrag(event, 'win-news')">
+      <div class="xp-title-left">
+        <svg viewBox="0 0 24 24"><path d="M2 6 L9 6 L11 8 L22 8 L22 19 L2 19 Z" fill="#ffe17d" stroke="#b68716" stroke-width="1.5"/></svg>
+        <span>Politics News</span>
+      </div>
+      <div class="xp-controls">
+        <button class="xp-btn" title="Minimize" onclick="minimizeWindow('win-news')">_</button>
+        <button class="xp-btn" title="Maximize" onclick="toggleMaximize('win-news')">&#9633;</button>
+        <button class="xp-btn close" title="Close" onclick="closeWindow('win-news')">&times;</button>
+      </div>
+    </div>
+    <div class="xp-body">
+      <div class="folder-content">
+        <a class="folder-link" href="https://ct24.ceskatelevize.cz/" target="_self">
+          <svg viewBox="0 0 36 36"><rect x="2" y="4" width="32" height="28" rx="5" fill="#0055a5"/><text x="18" y="23" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold" font-family="Arial">ČT24</text></svg>
+          <div class="fl-title">ČT24</div>
+          <div class="fl-sub">Czech TV News</div>
+        </a>
+        <a class="folder-link" href="https://www.idnes.cz/zpravy/domaci" target="_self">
+          <svg viewBox="0 0 36 36"><rect x="2" y="4" width="32" height="28" rx="5" fill="#c8102e"/><text x="18" y="22" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold" font-family="Arial">iDNES</text></svg>
+          <div class="fl-title">iDNES.cz</div>
+          <div class="fl-sub">Domácí zprávy</div>
+        </a>
+        <a class="folder-link" href="https://www.novinky.cz/sekce/domaci-13" target="_self">
+          <svg viewBox="0 0 36 36"><rect x="2" y="4" width="32" height="28" rx="5" fill="#d92b2b"/><text x="18" y="23" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold" font-family="Arial">N</text></svg>
+          <div class="fl-title">Novinky.cz</div>
+          <div class="fl-sub">Czech Politics</div>
+        </a>
+        <a class="folder-link" href="https://www.seznamzpravy.cz/" target="_self">
+          <svg viewBox="0 0 36 36"><rect x="2" y="4" width="32" height="28" rx="5" fill="#cc0000"/><text x="18" y="23" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold" font-family="Arial">SZ</text></svg>
+          <div class="fl-title">Seznam Zprávy</div>
+          <div class="fl-sub">News &amp; Analysis</div>
+        </a>
+        <a class="folder-link" href="https://www.reuters.com/world/" target="_self">
+          <svg viewBox="0 0 36 36"><rect x="2" y="4" width="32" height="28" rx="5" fill="#ff8000"/><text x="18" y="23" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold" font-family="Arial">R</text></svg>
+          <div class="fl-title">Reuters World</div>
+          <div class="fl-sub">Global Politics</div>
+        </a>
+      </div>
+    </div>
+    <div class="xp-statusbar">
+      <span>5 news shortcuts</span>
+      <span>Click to open</span>
+    </div>
+  </div>
+</div>
+
+<!-- Start Menu -->
+<div id="start-menu">
+  <div class="sm-header">
+    <div class="sm-avatar">U</div>
+    <span>PS4 User</span>
+  </div>
+  <div class="sm-body">
+    <div class="sm-left">
+      <a class="sm-item" href="https://www.google.com" target="_self">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#4285F4" stroke-width="2"/><text x="12" y="16" text-anchor="middle" font-size="12" font-weight="bold" fill="#4285F4">G</text></svg>
+        <span>Google</span>
+      </a>
+      <a class="sm-item" href="https://www.youtube.com" target="_self">
+        <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#e62117"/><polygon points="10,9 16,12 10,15" fill="#fff"/></svg>
+        <span>YouTube</span>
+      </a>
+      <a class="sm-item" href="https://www.betano.cz" target="_self">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="#ff5a00"/><text x="12" y="16" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">B</text></svg>
+        <span>Betano</span>
+      </a>
+      <a class="sm-item" href="https://antigravity.google/" target="_self">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="#172038"/><path d="M12 5 L18 18 L15 18 L12 11 L9 18 L6 18 Z" fill="#5da9ff"/></svg>
+        <span>Google Antigravity</span>
+      </a>
+      <div class="sm-sep"></div>
+      <button class="sm-item" onclick="toggleStartMenu(); openWindow('win-news')">
+        <svg viewBox="0 0 24 24"><path d="M2 6 L9 6 L11 8 L22 8 L22 19 L2 19 Z" fill="#ffe17d" stroke="#b68716" stroke-width="1.5"/></svg>
+        <span>Politics News</span>
+      </button>
+    </div>
+    <div class="sm-right">
+      <button class="sm-item" onclick="toggleStartMenu(); openWindow('win-notepad')">
+        <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="1" fill="#e8f3ff" stroke="#2c5aa0" stroke-width="1.5"/><rect x="4" y="2" width="16" height="5" fill="#4f94e8"/></svg>
+        <span><strong>Notepad</strong></span>
+      </button>
+      <button class="sm-item" onclick="toggleStartMenu(); openWindow('win-clock')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#fff" stroke="#1d66c1" stroke-width="2"/><line x1="12" y1="12" x2="12" y2="7" stroke="#000" stroke-width="2"/><line x1="12" y1="12" x2="16" y2="12" stroke="#d44027" stroke-width="1.5"/></svg>
+        <span><strong>Clock</strong></span>
+      </button>
+      <button class="sm-item" onclick="toggleStartMenu(); openWindow('win-calendar')">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2" fill="#fff" stroke="#1d66c1" stroke-width="1.5"/><rect x="3" y="4" width="18" height="5" fill="#d44027"/></svg>
+        <span><strong>Calendar</strong></span>
+      </button>
+      <div class="sm-sep"></div>
+      <button class="sm-item" onclick="toggleStartMenu(); minimizeAll();">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="#5aa6eb" stroke="#0054e3" stroke-width="1.5"/></svg>
+        <span>Show Desktop</span>
+      </button>
+    </div>
+  </div>
+  <div class="sm-footer">
+    <button class="sm-foot-btn" onclick="toggleStartMenu(); toggleFullscreen();">Full Screen</button>
+    <button class="sm-foot-btn" onclick="toggleStartMenu(); location.reload();">Restart</button>
+  </div>
+</div>
+
+<!-- Taskbar -->
+<div id="taskbar">
+  <button id="start-btn" onclick="toggleStartMenu()">
+    <svg width="20" height="20" viewBox="0 0 24 24">
+      <path d="M2 5 Q7 3 11 5 L11 11 Q7 9 2 11 Z" fill="#f35325"/>
+      <path d="M12.5 5.5 Q17 7.5 22 5.5 L22 11.5 Q17 13.5 12.5 11.5 Z" fill="#81bc06"/>
+      <path d="M2 12.5 Q7 10.5 11 12.5 L11 18.5 Q7 16.5 2 18.5 Z" fill="#05a6f0"/>
+      <path d="M12.5 13 Q17 15 22 13 L22 19 Q17 21 12.5 19 Z" fill="#ffba08"/>
+    </svg>
+    <span>start</span>
+  </button>
+
+  <div id="taskbar-tasks"></div>
+
+  <div id="systray" title="Click to open Clock & Calendar" onclick="openWindow('win-clock'); openWindow('win-calendar');">
+    <span id="tray-time">00:00</span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var zTop = 100;
+  var windowsMeta = {
+    "win-notepad": { title: "Notepad", minimized: false, open: false, maximized: false, orig: null },
+    "win-clock": { title: "Clock", minimized: false, open: false, maximized: false, orig: null },
+    "win-calendar": { title: "Calendar", minimized: false, open: false, maximized: false, orig: null },
+    "win-news": { title: "Politics News", minimized: false, open: false, maximized: false, orig: null }
+  };
+  var activeWin = null;
+
+  /* ---------- Start Menu ---------- */
+  window.toggleStartMenu = function () {
+    var menu = document.getElementById("start-menu");
+    if (menu.className.indexOf("open") !== -1) {
+      menu.className = "";
+    } else {
+      menu.className = "open";
+    }
+  };
+
+  document.getElementById("desktop").addEventListener("mousedown", function (e) {
+    if (e.target.id === "desktop" || e.target.id === "icon-layer") {
+      document.getElementById("start-menu").className = "";
+    }
+  });
+
+  /* ---------- Window Management ---------- */
+  function renderTaskbar() {
+    var bar = document.getElementById("taskbar-tasks");
+    bar.innerHTML = "";
+    for (var id in windowsMeta) {
+      if (!windowsMeta.hasOwnProperty(id)) continue;
+      if (!windowsMeta[id].open) continue;
+      (function (winId) {
+        var btn = document.createElement("button");
+        btn.className = "task-btn" + (activeWin === winId && !windowsMeta[winId].minimized ? " active" : "");
+        btn.innerHTML = windowsMeta[winId].title;
+        btn.onclick = function () {
+          if (activeWin === winId && !windowsMeta[winId].minimized) {
+            minimizeWindow(winId);
+          } else {
+            openWindow(winId);
+          }
+        };
+        bar.appendChild(btn);
+      })(id);
+    }
+  }
+
+  window.focusWindow = function (id) {
+    activeWin = id;
+    zTop += 1;
+    for (var k in windowsMeta) {
+      if (!windowsMeta.hasOwnProperty(k)) continue;
+      var el = document.getElementById(k);
+      if (k === id) {
+        el.style.zIndex = zTop;
+        el.className = el.className.replace(/\binactive\b/g, "").replace(/\s+/g, " ");
+      } else if (el.className.indexOf("inactive") === -1) {
+        el.className += " inactive";
+      }
+    }
+    renderTaskbar();
+  };
+
+  window.openWindow = function (id) {
+    var el = document.getElementById(id);
+    windowsMeta[id].open = true;
+    windowsMeta[id].minimized = false;
+    el.className = el.className.replace(/\bhidden\b/g, "").replace(/\s+/g, " ");
+    focusWindow(id);
+  };
+
+  window.minimizeWindow = function (id) {
+    var el = document.getElementById(id);
+    windowsMeta[id].minimized = true;
+    if (el.className.indexOf("hidden") === -1) {
+      el.className += " hidden";
+    }
+    if (activeWin === id) activeWin = null;
+    renderTaskbar();
+  };
+
+  window.closeWindow = function (id) {
+    var el = document.getElementById(id);
+    windowsMeta[id].open = false;
+    windowsMeta[id].minimized = false;
+    if (el.className.indexOf("hidden") === -1) {
+      el.className += " hidden";
+    }
+    if (activeWin === id) activeWin = null;
+    renderTaskbar();
+  };
+
+  window.minimizeAll = function () {
+    for (var id in windowsMeta) {
+      if (windowsMeta.hasOwnProperty(id) && windowsMeta[id].open) {
+        minimizeWindow(id);
+      }
+    }
+  };
+
+  window.toggleMaximize = function (id) {
+    var el = document.getElementById(id);
+    var m = windowsMeta[id];
+    if (!m.maximized) {
+      m.orig = { left: el.style.left, top: el.style.top, width: el.style.width, height: el.style.height };
+      el.style.left = "0px";
+      el.style.top = "0px";
+      el.style.width = "100%";
+      el.style.height = (window.innerHeight - 36) + "px";
+      m.maximized = true;
+    } else if (m.orig) {
+      el.style.left = m.orig.left;
+      el.style.top = m.orig.top;
+      el.style.width = m.orig.width;
+      el.style.height = m.orig.height;
+      m.maximized = false;
+    }
+    focusWindow(id);
+  };
+
+  /* ---------- Dragging ---------- */
+  var dragState = null;
+
+  window.startDrag = function (e, id) {
+    if (e.target.tagName === "BUTTON") return;
+    if (windowsMeta[id].maximized) return;
+    focusWindow(id);
+    var el = document.getElementById(id);
+    dragState = {
+      id: id,
+      startX: e.clientX,
+      startY: e.clientY,
+      origLeft: el.offsetLeft,
+      origTop: el.offsetTop
+    };
+    e.preventDefault();
+  };
+
+  document.addEventListener("mousemove", function (e) {
+    if (!dragState) return;
+    var el = document.getElementById(dragState.id);
+    var newLeft = dragState.origLeft + (e.clientX - dragState.startX);
+    var newTop = dragState.origTop + (e.clientY - dragState.startY);
+    var maxLeft = window.innerWidth - 80;
+    var maxTop = window.innerHeight - 70;
+    if (newLeft < -100) newLeft = -100;
+    if (newLeft > maxLeft) newLeft = maxLeft;
+    if (newTop < 0) newTop = 0;
+    if (newTop > maxTop) newTop = maxTop;
+    el.style.left = newLeft + "px";
+    el.style.top = newTop + "px";
+  });
+
+  document.addEventListener("mouseup", function () {
+    dragState = null;
+  });
+
+  window.toggleFullscreen = function () {
+    var doc = document.documentElement;
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+      if (doc.requestFullscreen) doc.requestFullscreen();
+      else if (doc.webkitRequestFullscreen) doc.webkitRequestFullscreen();
+    } else {
+      if (document.exitFullscreen) document.exitFullscreen();
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    }
+  };
+
+  /* ---------- Notepad ---------- */
+  var npArea = document.getElementById("notepad-area");
+  var npStatus = document.getElementById("np-status");
+  var npCount = document.getElementById("np-count");
+  var npFontSize = 14;
+  var NP_KEY = "xp_ps4_notepad_v1";
+
+  function updateNpCount() {
+    npCount.innerHTML = npArea.value.length + " chars";
+  }
+
+  try {
+    var saved = localStorage.getItem(NP_KEY);
+    if (saved !== null) npArea.value = saved;
+  } catch (err) {}
+  updateNpCount();
+
+  var saveTimer = null;
+  npArea.addEventListener("input", function () {
+    updateNpCount();
+    npStatus.innerHTML = "Saving...";
+    if (saveTimer) clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      try {
+        localStorage.setItem(NP_KEY, npArea.value);
+        npStatus.innerHTML = "Saved locally";
+      } catch (err) {
+        npStatus.innerHTML = "Save unavailable";
+      }
+    }, 300);
+  });
+
+  window.notepadNew = function () {
+    if (npArea.value.length === 0 || confirm("Clear all text in Notepad?")) {
+      npArea.value = "";
+      updateNpCount();
+      try { localStorage.removeItem(NP_KEY); } catch (err) {}
+      npStatus.innerHTML = "Cleared";
+    }
+  };
+
+  window.notepadFont = function (delta) {
+    npFontSize += delta * 2;
+    if (npFontSize < 10) npFontSize = 10;
+    if (npFontSize > 28) npFontSize = 28;
+    npArea.style.fontSize = npFontSize + "px";
+  };
+
+  window.notepadSaveFile = function () {
+    try {
+      var blob = new Blob([npArea.value], { type: "text/plain;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "notes.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    } catch (err) {
+      alert("File download is not supported in this browser; your note is auto-saved inside Notepad.");
+    }
+  };
+
+  /* ---------- Clock ---------- */
+  function pad2(n) {
+    return n < 10 ? "0" + n : "" + n;
+  }
+
+  function buildClockTicks() {
+    var g = document.getElementById("clock-ticks");
+    var html = "";
+    for (var i = 0; i < 12; i++) {
+      var angle = (i * 30) * Math.PI / 180;
+      var x1 = 80 + Math.sin(angle) * 56;
+      var y1 = 80 - Math.cos(angle) * 56;
+      var x2 = 80 + Math.sin(angle) * 63;
+      var y2 = 80 - Math.cos(angle) * 63;
+      var w = (i % 3 === 0) ? 3.5 : 2;
+      html += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="#003c74" stroke-width="' + w + '"/>';
+    }
+    g.innerHTML = html;
+  }
+  buildClockTicks();
+
+  var dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+  function updateClock() {
+    var now = new Date();
+    var h = now.getHours();
+    var m = now.getMinutes();
+    var s = now.getSeconds();
+
+    document.getElementById("tray-time").innerHTML = pad2(h) + ":" + pad2(m);
+    document.getElementById("clock-digital").innerHTML = pad2(h) + ":" + pad2(m) + ":" + pad2(s);
+    document.getElementById("clock-date").innerHTML = dayNames[now.getDay()] + ", " + now.getDate() + " " + monthNames[now.getMonth()] + " " + now.getFullYear();
+    document.getElementById("cal-icon-day").textContent = String(now.getDate());
+
+    var sDeg = s * 6;
+    var mDeg = m * 6 + s * 0.1;
+    var hDeg = (h % 12) * 30 + m * 0.5;
+
+    document.getElementById("hand-sec").setAttribute("transform", "rotate(" + sDeg + " 80 80)");
+    document.getElementById("hand-min").setAttribute("transform", "rotate(" + mDeg + " 80 80)");
+    document.getElementById("hand-hour").setAttribute("transform", "rotate(" + hDeg + " 80 80)");
+  }
+
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  /* ---------- Calendar (Monday-first) ---------- */
+  var nowInit = new Date();
+  var calYear = nowInit.getFullYear();
+  var calMonth = nowInit.getMonth();
+
+  function renderCalendar() {
+    var label = document.getElementById("cal-month-label");
+    label.innerHTML = monthNames[calMonth] + " " + calYear;
+
+    var tbody = document.getElementById("cal-body");
+    var firstDay = new Date(calYear, calMonth, 1).getDay(); // 0=Sun..6=Sat
+    var offset = (firstDay + 6) % 7; // 0=Mon..6=Sun
+    var daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+    var daysInPrev = new Date(calYear, calMonth, 0).getDate();
+    var today = new Date();
+
+    var html = "";
+    var day = 1;
+    var nextDay = 1;
+
+    for (var row = 0; row < 6; row++) {
+      html += "<tr>";
+      for (var col = 0; col < 7; col++) {
+        var cellIdx = row * 7 + col;
+        var cls = [];
+        var text = "";
+        if (cellIdx < offset) {
+          text = daysInPrev - offset + cellIdx + 1;
+          cls.push("other-month");
+        } else if (day <= daysInMonth) {
+          text = day;
+          if (col === 5 || col === 6) cls.push("weekend");
+          if (day === today.getDate() && calMonth === today.getMonth() && calYear === today.getFullYear()) {
+            cls.push("today");
+          }
+          day++;
+        } else {
+          text = nextDay++;
+          cls.push("other-month");
+        }
+        html += '<td class="' + cls.join(" ") + '">' + text + "</td>";
+      }
+      html += "</tr>";
+      if (day > daysInMonth && row >= 4) break;
+    }
+    tbody.innerHTML = html;
+  }
+
+  window.changeMonth = function (delta) {
+    calMonth += delta;
+    if (calMonth < 0) {
+      calMonth = 11;
+      calYear -= 1;
+    } else if (calMonth > 11) {
+      calMonth = 0;
+      calYear += 1;
+    }
+    renderCalendar();
+  };
+
+  window.goToday = function () {
+    var t = new Date();
+    calYear = t.getFullYear();
+    calMonth = t.getMonth();
+    renderCalendar();
+  };
+
+  renderCalendar();
+
+  /* Start with Clock open? Keep desktop clean & show welcome Notepad gently? No, leave Bliss clean! */
+})();
+</script>
+</body>
+</html>
